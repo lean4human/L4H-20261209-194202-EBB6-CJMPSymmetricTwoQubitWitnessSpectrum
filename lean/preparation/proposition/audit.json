@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The formula applies to the zero pair and to each coordinate axis. On the axes the middle coordinate vanishes.",
+      "clause": "dicke-coordinates",
+      "conclusion": "The target map has entries v0 squared, sqrt(2) times v0 v1, and v1 squared in the order of the frozen basis.",
+      "definitions": "The middle Dicke ket is (e0 tensor e1 + e1 tensor e0) divided by sqrt(2). Its coordinate is sqrt(2) times v0 v1.",
+      "dependencies": "The identification uses the tensor product and symmetric subspace from §2.2 and the orthonormal basis displayed in the proof of Theorem 2.",
+      "hypotheses": "The standard complex basis determines an orthonormal basis of the three-dimensional symmetric square at local dimension two.",
+      "nonvacuity": "The input v = (1,0) gives the first Dicke basis vector, and v = (0,1) gives the third.",
+      "quantifiers": "For every complex pair v, the map sends that pair to the three coordinates of v tensor v.",
+      "scope_and_credit": "The paper indexes its standard basis from one on page 11. The frozen statement and Lean use indices zero and one for the same two basis elements.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The test includes the zero vector and vanishing expectation values. Arbitrary complex coefficients and their phases are included.",
+      "clause": "hermitian-witness",
+      "conclusion": "The real part of the expectation is required to be greater than or equal to zero for every v, with both tensor factors equal to v.",
+      "definitions": "The star on the Dicke coordinates supplies conjugation. The real part of the dot product gives the Hermitian expectation value.",
+      "dependencies": "The target predicate uses the Dicke map and the matrix dot product to express the operator test in §2.3 on page 4.",
+      "hypotheses": "W represents a complex linear operator on the three-dimensional symmetric subspace. Hermiticity makes every expectation in the test real.",
+      "nonvacuity": "The identity on the symmetric subspace has squared-norm expectations. The zero operator is also a witness under this definition.",
+      "quantifiers": "The witness condition quantifies over all v in the complex two-dimensional space for each Hermitian W.",
+      "scope_and_credit": "The authors define this symmetric witness class in §2.3. The separate decomposability condition in their Definition 1 is an additional property of some witnesses.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inclusive inequality at zero retains the zero operator and singular positive semidefinite operators.",
+      "clause": "positive-semidefinite-included",
+      "conclusion": "The frozen predicate admits all positive semidefinite operators, as stated in the manuscript and allowed by the paper.",
+      "definitions": "A positive semidefinite Hermitian W has nonnegative expectation on all vectors in the symmetric subspace, including all coherent vectors.",
+      "dependencies": "The convention comes from footnote 1 on page 3, together with the symmetric case of the witness test on page 4.",
+      "hypotheses": "Positive semidefinite operators in the same three-dimensional space satisfy the Hermiticity and expectation requirements.",
+      "nonvacuity": "Both the identity and the zero operator meet the witness predicate and realize ordered triples with repeated eigenvalues.",
+      "quantifiers": "For each candidate W, Hermiticity and the universal expectation inequality are the conditions for witness membership.",
+      "scope_and_credit": "The inclusion of positive semidefinite operators follows the four authors’ convention. The conjecture concerns operators of this entire witness class.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The non-strict comparisons permit adjacent eigenvalues to coincide. The domain also contains triples with negative entries.",
+      "clause": "ordered-real-triples",
+      "conclusion": "For each descending triple the same two-way spectrum assertion applies, with one assertion per ordered triple.",
+      "definitions": "Descending spectral order is expressed by the Lean comparisons μ₂ ≤ μ₁ and μ₃ ≤ μ₂.",
+      "dependencies": "Theorem 3 on page 14 explicitly starts with real μ₁ ≥ μ₂ ≥ μ₃. The target uses the same order and indices.",
+      "hypotheses": "The order comparisons are prerequisites to the equivalence. The scalars are real and may initially have either sign.",
+      "nonvacuity": "The domain contains (1,1,1), (0,0,0), and (1,1,−1), covering repeated, zero, and negative eigenvalues.",
+      "quantifiers": "The frozen proposition universally quantifies three real scalars and tests each triple satisfying the two adjacent order comparisons.",
+      "scope_and_credit": "The choice of the three spectral variables follows Theorem 3 for local dimension two. The source’s higher-dimensional spectra constitute a separate question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated factors and zero factors are allowed. The ambient antisymmetric direction in the four-dimensional tensor product sits outside the chosen three-dimensional space.",
+      "clause": "existence-and-multiplicity",
+      "conclusion": "The existential side expresses attainability of the given spectrum on the symmetric subspace with the multiplicities specified in the manuscript.",
+      "definitions": "Over the complex numbers the product of three monic linear factors records precisely the eigenvalues of the three-dimensional operator with their algebraic multiplicities.",
+      "dependencies": "The dimension and support convention are from §2.2 on page 3. The eigenvalues and their eigenvectors in the sufficiency construction are on pages 14–15.",
+      "hypotheses": "The candidate W is a complex three by three matrix, its predicate supplies Hermiticity, and the three real scalars are embedded in the complex coefficients.",
+      "nonvacuity": "The identity provides the triple (1,1,1) with characteristic polynomial (X − 1) cubed, showing the multiplicity requirement can be met.",
+      "quantifiers": "For each ordered real triple, the existence side asks for one W satisfying both the witness test and the specified characteristic polynomial.",
+      "scope_and_credit": "Characteristic polynomial equality is the formal encoding of the paper’s eigenvalue list. The paper’s auxiliary fourth eigenvalue on page 15 belongs to the antisymmetric direction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inequalities are inclusive. If μ₂ is zero, (b) and the ordering force μ₃ to be zero on the feasible side. Equality in (b) is allowed.",
+      "clause": "both-directions",
+      "conclusion": "The forward implication requires (a) and (b) for every attainable spectrum. The reverse implication gives a witness whenever both inequalities hold.",
+      "definitions": "The right side is the conjunction of Theorem 3(a), nonnegativity of the middle eigenvalue, and (b), the negative square-root lower bound.",
+      "dependencies": "Theorem 3 supplies sufficiency and the decomposable-witness converse. The paragraph after it and §6(c) ask for necessity within the entire symmetric witness class.",
+      "hypotheses": "The triple is real and weakly ordered. The existence side uses the full Hermitian witness predicate from §2.3.",
+      "nonvacuity": "The zero operator realizes the zero triple. Theorem 3 also gives existence for (1,1,−1), which attains the lower bound with a negative least eigenvalue.",
+      "quantifiers": "For every descending real triple, the two sides are equivalent. The witness on the existence side may depend on the triple.",
+      "scope_and_credit": "Champagne, Johnston, MacDonald, and Pipes posed the conjecture in arXiv v1. TrureTuring’s fixed result later proves the full two-way statement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero radicand the square root is zero. The upper order bound μ₃ ≤ μ₂ forces a zero least eigenvalue when μ₂ is zero and both inequalities hold.",
+      "clause": "square-root-domain",
+      "conclusion": "The frozen inequality writes −Real.sqrt (μ₁ * μ₂) ≤ μ₃, the same inequality as the manuscript and Theorem 3(b).",
+      "definitions": "The target uses the negative of the nonnegative real square root of the product of the largest and middle eigenvalues.",
+      "dependencies": "The order, the first conjunct, and the real square-root operation give the radical the domain used in the paper.",
+      "hypotheses": "From μ₁ ≥ μ₂ ≥ 0, both factors in the radicand are nonnegative. The bound appears together with the conjunct μ₂ ≥ 0.",
+      "nonvacuity": "For the allowed triple (1,1,−1) the radicand is one and the inequality is saturated. The zero triple also satisfies the bound.",
+      "quantifiers": "The explanation applies to every ordered real triple for which the first conjunct, nonnegativity of μ₂, holds.",
+      "scope_and_credit": "The authors wrote this bound as Theorem 3(b). Its extension from decomposable witnesses to all symmetric witnesses is the conjectured necessity.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f64c677ca424b19e47c0f882123aa7014b4045fed72773a032361f37fe0575bf",
+  "repository": "lean4human/L4H-20261209-194202-EBB6-CJMPSymmetricTwoQubitWitnessSpectrum",
+  "reviewer_operation": "site-review-njPsZ6X-46AWOHRbpLmDKKOIVSa22VKCCN4pfEyM70U",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The source correspondence covers all parts of §6(c) and the paragraph after Theorem 3 in arXiv v1. The frozen target ranges over every descending real triple and all Hermitian operators on the three-dimensional symmetric subspace. The Dicke map and the universal complex tensor-square test implement §2.3, including the positive semidefinite convention from footnote 1. The characteristic polynomial retains multiplicities. The equivalence includes both the construction already supplied by Theorem 3(a) and (b) and the necessity of both bounds for every symmetric witness asked in §6(c).",
+  "source_digest": "db3a4ca35c3212af5aa2d2826d18190f2730bec988b5e4e9d0f868b0b4228df7",
+  "target_id": "proposition"
+}
