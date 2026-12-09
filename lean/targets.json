@@ -9,5 +9,36 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-194202-EBB6-CJMPSymmetricTwoQubitWitnessSpectrum",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every real triple $\\mu_1\\ge\\mu_2\\ge\\mu_3$, determine whether a symmetric two-qubit entanglement witness on $\\mathbb{C}^2\\vee\\mathbb{C}^2$ with eigenvalues $\\mu_1,\\mu_2,\\mu_3$, counted with multiplicity, exists if and only if\n\n$$\\mu_2\\ge 0,\\qquad \\mu_3\\ge-\\sqrt{\\mu_1\\mu_2}.$$",
+          "title": "Champagne–Johnston–MacDonald–Pipes conjecture on symmetric two-qubit entanglement witness spectra",
+          "value": "The characterization gives the exact attainable spectra of entanglement witnesses in the symmetric two-qubit subspace and a sharp lower bound on the smallest eigenvalue."
+        },
+        "zh": {
+          "statement": "对每组实数 $\\mu_1\\ge\\mu_2\\ge\\mu_3$，问对称子空间 $\\mathbb{C}^2\\vee\\mathbb{C}^2$ 上存在一个特征值按重数计为 $\\mu_1,\\mu_2,\\mu_3$ 的对称双量子比特纠缠见证，是否当且仅当\n\n$$\\mu_2\\ge 0,\\qquad \\mu_3\\ge-\\sqrt{\\mu_1\\mu_2}.$$",
+          "title": "Champagne–Johnston–MacDonald–Pipes 对称双量子比特纠缠见证的谱猜想",
+          "value": "这一刻画给出双量子比特对称子空间上纠缠见证的全部可实现谱，并给出最小特征值的精确下界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Gabriel Champagne",
+          "Nathaniel Johnston",
+          "Mitchell MacDonald",
+          "Logan Pipes"
+        ],
+        "locator": "§6(c), arXiv v1 p. 20, and the paragraph after Theorem 3 in §5, p. 14.",
+        "path": "README.md",
+        "prior_credit": "Champagne, Johnston, MacDonald, and Pipes formulated the conjecture in arXiv v1. Their Theorem 3 proves the existence of a decomposable symmetric witness for spectra satisfying (a) and (b). It proves necessity of (a) and (b) for decomposable witnesses and necessity of (a) and (c) for all symmetric witnesses.",
+        "revision": "9d6f3120202eb94088c56604c5a837434deb33af",
+        "sha256": "db3a4ca35c3212af5aa2d2826d18190f2730bec988b5e4e9d0f868b0b4228df7"
+      },
+      "state": "preparing",
+      "target_digest": "f3942e04d73aa316451594eb3c2caf528d9e0d09fdeaa19b2f1908f991d03d27"
+    }
+  }
 }
