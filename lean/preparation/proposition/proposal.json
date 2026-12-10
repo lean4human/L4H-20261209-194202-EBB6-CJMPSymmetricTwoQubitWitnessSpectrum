@@ -1,0 +1,114 @@
+{
+  "clauses": [
+    {
+      "excerpt": "In the orthonormal basis $e_0\\otimes e_0,\\ (e_0\\otimes e_1+e_1\\otimes e_0)/\\sqrt{2},\\ e_1\\otimes e_1$, the vector $v\\otimes v$ has coordinates $(v_0^2,\\sqrt{2}\\,v_0v_1,v_1^2)$.",
+      "id": "dicke-coordinates",
+      "lean_fragment": "noncomputable def symmetricTwoQubitCoherent (v : Fin 2 → ℂ) : Fin 3 → ℂ :=\n  ![v 0 ^ 2, (Real.sqrt 2 : ℂ) * v 0 * v 1, v 1 ^ 2]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A symmetric entanglement witness is a Hermitian operator $W$ on the symmetric subspace $\\mathbb{C}^2\\vee\\mathbb{C}^2$ with $(v\\otimes v)^*W(v\\otimes v)\\ge 0$ for every $v\\in\\mathbb{C}^2$.",
+      "id": "hermitian-witness",
+      "lean_fragment": "def IsSymmetricTwoQubitWitness (W : Matrix (Fin 3) (Fin 3) ℂ) : Prop :=\n  W.IsHermitian ∧ ∀ v : Fin 2 → ℂ,\n    0 ≤ (star (symmetricTwoQubitCoherent v) ⬝ᵥ (W *ᵥ symmetricTwoQubitCoherent v)).re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "This definition includes positive semidefinite operators.",
+      "id": "positive-semidefinite-included",
+      "lean_fragment": "def IsSymmetricTwoQubitWitness (W : Matrix (Fin 3) (Fin 3) ℂ) : Prop :=\n  W.IsHermitian ∧ ∀ v : Fin 2 → ℂ,\n    0 ≤ (star (symmetricTwoQubitCoherent v) ⬝ᵥ (W *ᵥ symmetricTwoQubitCoherent v)).re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every real triple $\\mu_1\\ge\\mu_2\\ge\\mu_3$, determine whether a symmetric two-qubit entanglement witness on $\\mathbb{C}^2\\vee\\mathbb{C}^2$ with eigenvalues $\\mu_1,\\mu_2,\\mu_3$, counted with multiplicity, exists if and only if",
+      "id": "ordered-real-triples",
+      "lean_fragment": "∀ μ₁ μ₂ μ₃ : ℝ, μ₂ ≤ μ₁ → μ₃ ≤ μ₂ →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every real triple $\\mu_1\\ge\\mu_2\\ge\\mu_3$, determine whether a symmetric two-qubit entanglement witness on $\\mathbb{C}^2\\vee\\mathbb{C}^2$ with eigenvalues $\\mu_1,\\mu_2,\\mu_3$, counted with multiplicity, exists if and only if",
+      "id": "existence-and-multiplicity",
+      "lean_fragment": "∃ W : Matrix (Fin 3) (Fin 3) ℂ, IsSymmetricTwoQubitWitness W ∧\n        W.charpoly =\n          (Polynomial.X - Polynomial.C (μ₁ : ℂ)) *\n          (Polynomial.X - Polynomial.C (μ₂ : ℂ)) *\n          (Polynomial.X - Polynomial.C (μ₃ : ℂ)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every real triple $\\mu_1\\ge\\mu_2\\ge\\mu_3$, determine whether a symmetric two-qubit entanglement witness on $\\mathbb{C}^2\\vee\\mathbb{C}^2$ with eigenvalues $\\mu_1,\\mu_2,\\mu_3$, counted with multiplicity, exists if and only if\n\n$$\\mu_2\\ge 0,\\qquad \\mu_3\\ge-\\sqrt{\\mu_1\\mu_2}.$$",
+      "id": "both-directions",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ μ₁ μ₂ μ₃ : ℝ, μ₂ ≤ μ₁ → μ₃ ≤ μ₂ →\n    ((∃ W : Matrix (Fin 3) (Fin 3) ℂ, IsSymmetricTwoQubitWitness W ∧\n        W.charpoly =\n          (Polynomial.X - Polynomial.C (μ₁ : ℂ)) *\n          (Polynomial.X - Polynomial.C (μ₂ : ℂ)) *\n          (Polynomial.X - Polynomial.C (μ₃ : ℂ))) ↔\n      (0 ≤ μ₂ ∧ -Real.sqrt (μ₁ * μ₂) ≤ μ₃))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Under $\\mu_2\\ge 0$, the ordering ensures $\\mu_1\\mu_2\\ge 0$, and $\\sqrt{\\mu_1\\mu_2}$ is the nonnegative real square root.",
+      "id": "square-root-domain",
+      "lean_fragment": "(0 ≤ μ₂ ∧ -Real.sqrt (μ₁ * μ₂) ≤ μ₃))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9d6f3120202eb94088c56604c5a837434deb33af",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean proposition expresses the exact spectrum through a Hermitian matrix, its expectations on Dicke coordinates of complex tensor squares, and its characteristic polynomial with all three roots.",
+      "credit": "Gabriel Champagne, Nathaniel Johnston, Mitchell MacDonald, and Logan Pipes posed §6(c) in arXiv v1. Their Theorem 3 gives sufficiency and the exact result for decomposable witnesses. TrureTuring supplies the subsequent full proof.",
+      "motivation": "The conjecture identifies which spectra occur for entanglement witnesses acting on the symmetric two-qubit subspace, including the sharp lower bound on the smallest eigenvalue.",
+      "statement": "For every real triple $\\mu_1\\ge\\mu_2\\ge\\mu_3$, determine whether a symmetric two-qubit entanglement witness on $\\mathbb{C}^2\\vee\\mathbb{C}^2$ with eigenvalues $\\mu_1,\\mu_2,\\mu_3$, counted with multiplicity, exists if and only if\n\n$$\\mu_2\\ge 0,\\qquad \\mu_3\\ge-\\sqrt{\\mu_1\\mu_2}.$$",
+      "title": "Champagne–Johnston–MacDonald–Pipes conjecture on symmetric two-qubit entanglement witness spectra"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 命题在正交归一 Dicke 基下用复 Hermitian 矩阵表示算子，对任意复向量的张量平方检验期望值，并用特征多项式固定三个特征值及其重数。",
+      "credit": "Gabriel Champagne、Nathaniel Johnston、Mitchell MacDonald 和 Logan Pipes 在 arXiv v1 第 6 节 (c) 提出猜想。原文定理 3 给出充分性及可分解见证的精确刻画。TrureTuring 后续给出完整证明。",
+      "motivation": "这一猜想刻画双量子比特对称子空间上纠缠见证的可实现谱，并给出其最小特征值的精确下界。",
+      "statement": "对每组实数 $\\mu_1\\ge\\mu_2\\ge\\mu_3$，问对称子空间 $\\mathbb{C}^2\\vee\\mathbb{C}^2$ 上存在一个特征值按重数计为 $\\mu_1,\\mu_2,\\mu_3$ 的对称双量子比特纠缠见证，是否当且仅当\n\n$$\\mu_2\\ge 0,\\qquad \\mu_3\\ge-\\sqrt{\\mu_1\\mu_2}.$$",
+      "title": "Champagne–Johnston–MacDonald–Pipes 对称双量子比特纠缠见证的谱猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-194202-EBB6-CJMPSymmetricTwoQubitWitnessSpectrum",
+  "review_scope": {
+    "boundary_cases": "Repeated or zero eigenvalues, positive semidefinite operators, zero test vectors, and equality in either spectral inequality are allowed. If μ₂ is zero on the feasible side then μ₃ is zero.",
+    "correspondence": {
+      "conclusion": "There exists a symmetric witness whose characteristic polynomial records exactly the given three eigenvalues, with multiplicity, if and only if μ₂ ≥ 0 and μ₃ ≥ −√(μ₁μ₂).",
+      "correspondence": "Unpacking the frozen matrix definitions gives the coherent expectation on the orthonormal symmetric basis. The polynomial product fixes the multiset, and the Lean equivalence gives both directions of the spectrum assertion.",
+      "definitions": "Sections 2.2 and 2.3 and footnote 1 define the symmetric subspace, the Hermitian expectation test and the inclusion of positive semidefinite operators. The orthonormal basis on page 11 identifies the space with C³.",
+      "hypotheses": "Every triple of real eigenvalues with μ₁ ≥ μ₂ ≥ μ₃ is considered. Any candidate witness is Hermitian and its quadratic form is nonnegative on v tensor v for every complex v in C².",
+      "reviewer": "site-review-njPsZ6X-46AWOHRbpLmDKKOIVSa22VKCCN4pfEyM70U",
+      "scope": "The conjecture concerns all symmetric witnesses at local dimension two. Theorem 3 supplies the existence direction and exact decomposable spectra. The conjectured bound is necessary for the full witness class.",
+      "source_statement": "The question at arXiv v1 §6(c), page 20, asks for the exact spectrum on the symmetric square of C². Theorem 3 on page 14 supplies conditions (a) and (b), and the paragraph after it states the conjectured necessity."
+    },
+    "dependencies": "Sections 2.2 and 2.3, footnote 1, and the orthonormal basis in the proof of Theorem 2 identify the witness model. Theorem 3 and §6(c) fix the two inequalities and the scope of the question.",
+    "domains": "The spectrum variables are real. Operators are complex three by three matrices on the symmetric square. Coherent vectors arise from all complex pairs with the same v used in both tensor factors.",
+    "nonvacuity": "The zero operator realizes the zero triple and the identity realizes the triple (1,1,1). By Theorem 3 the triple (1,1,−1) also occurs and attains the lower bound.",
+    "preparer": "site-publication-9d6f3120202eb94088c56604c5a837434deb33af",
+    "reviewer": "site-review-njPsZ6X-46AWOHRbpLmDKKOIVSa22VKCCN4pfEyM70U",
+    "source_sha256": "db3a4ca35c3212af5aa2d2826d18190f2730bec988b5e4e9d0f868b0b4228df7",
+    "target_digest": "f3942e04d73aa316451594eb3c2caf528d9e0d09fdeaa19b2f1908f991d03d27"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Gabriel Champagne",
+      "Nathaniel Johnston",
+      "Mitchell MacDonald",
+      "Logan Pipes"
+    ],
+    "locator": "§6(c), arXiv v1 p. 20, and the paragraph after Theorem 3 in §5, p. 14.",
+    "path": "README.md",
+    "prior_credit": "Champagne, Johnston, MacDonald, and Pipes formulated the conjecture in arXiv v1. Their Theorem 3 proves the existence of a decomposable symmetric witness for spectra satisfying (a) and (b). It proves necessity of (a) and (b) for decomposable witnesses and necessity of (a) and (c) for all symmetric witnesses.",
+    "revision": "9d6f3120202eb94088c56604c5a837434deb33af",
+    "sha256": "db3a4ca35c3212af5aa2d2826d18190f2730bec988b5e4e9d0f868b0b4228df7"
+  },
+  "source_digest": "db3a4ca35c3212af5aa2d2826d18190f2730bec988b5e4e9d0f868b0b4228df7",
+  "sources": {
+    "README.md": {
+      "sha256": "db3a4ca35c3212af5aa2d2826d18190f2730bec988b5e4e9d0f868b0b4228df7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\n\n/-- Coordinates of v ⊗ v in the orthonormal Dicke basis. -/\nnoncomputable def symmetricTwoQubitCoherent (v : Fin 2 → ℂ) : Fin 3 → ℂ :=\n  ![v 0 ^ 2, (Real.sqrt 2 : ℂ) * v 0 * v 1, v 1 ^ 2]\n\n/-- A Hermitian operator nonnegative on every symmetric product vector. -/\ndef IsSymmetricTwoQubitWitness (W : Matrix (Fin 3) (Fin 3) ℂ) : Prop :=\n  W.IsHermitian ∧ ∀ v : Fin 2 → ℂ,\n    0 ≤ (star (symmetricTwoQubitCoherent v) ⬝ᵥ (W *ᵥ symmetricTwoQubitCoherent v)).re\n\n/-- The exact two-qubit symmetric witness spectrum conjectured in §6(c). -/\ndef wishpool_target_prop : Prop :=\n  ∀ μ₁ μ₂ μ₃ : ℝ, μ₂ ≤ μ₁ → μ₃ ≤ μ₂ →\n    ((∃ W : Matrix (Fin 3) (Fin 3) ℂ, IsSymmetricTwoQubitWitness W ∧\n        W.charpoly =\n          (Polynomial.X - Polynomial.C (μ₁ : ℂ)) *\n          (Polynomial.X - Polynomial.C (μ₂ : ℂ)) *\n          (Polynomial.X - Polynomial.C (μ₃ : ℂ))) ↔\n      (0 ≤ μ₂ ∧ -Real.sqrt (μ₁ * μ₂) ≤ μ₃))\n",
+    "state": "preparing",
+    "target_digest": "f3942e04d73aa316451594eb3c2caf528d9e0d09fdeaa19b2f1908f991d03d27"
+  },
+  "target_id": "proposition"
+}
